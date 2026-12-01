@@ -1,0 +1,16 @@
+#!/bin/bash
+# immurok-omarchy-lock shim (marker: IMMUROK_OMARCHY_LOCK_SHIM)
+#
+# The Omarchy lock screen only runs its fingerprint PAM flow when
+# `fprintd-list $USER` lists an enrolled finger. immurok does not use fprintd,
+# so this stand-in reports one enrolled finger while pam_immurok is installed.
+# A real /usr/bin/fprintd-list comes earlier in PATH and takes precedence.
+
+if [[ ! -e /usr/lib/security/pam_immurok.so ]]; then
+  # Definitive "no" makes the lock turn its fingerprint flow off.
+  echo "no"
+  exit 0
+fi
+
+echo "Fingerprints for user ${1:-$USER} on immurok:"
+echo " - #0: immurok"

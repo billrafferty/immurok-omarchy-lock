@@ -1,0 +1,15 @@
+#%PAM-1.0
+# immurok fingerprint key for the Omarchy (Quickshell) lock screen.
+# Installed by immurok-omarchy-lock. The password flow lives in a separate
+# file (omarchy-lock-password) and is not affected by this one.
+#
+# pam_faildelay: when the key is out of range the daemon refuses instantly
+#   (NOT_CONNECTED); without a delay the lock would retry ~4x per second.
+# pam_echo: pam_immurok draws its prompt on /dev/tty, which the lock does not
+#   have. The lock treats an attempt that never sends a PAM message as
+#   "reader unreachable" and aborts it after 20s, so send one ourselves.
+# pam_immurok: blocks until a touch is approved/denied or its 40s timeout.
+auth       optional    pam_faildelay.so delay=2000000
+auth       optional    pam_echo.so Touch your immurok key
+auth       required    pam_immurok.so
+account    include     system-local-login

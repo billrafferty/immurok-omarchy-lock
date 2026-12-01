@@ -6,8 +6,10 @@ Unlock the [Omarchy](https://omarchy.org/) lock screen with an
 Out of the box, immurok handles `sudo` and polkit on Omarchy, but the lock
 screen still asks for a typed password. Making it work takes two parts:
 
-1. **A one-line daemon change in immurok** (until it lands upstream, run a
-   locally patched daemon; see below). Stock immurok 0.9.4 only accepts
+1. **A small daemon change in immurok**, proposed upstream in
+   [immurok/app-linux-rs#20](https://github.com/immurok/app-linux-rs/pull/20)
+   (issue [#19](https://github.com/immurok/app-linux-rs/issues/19)). Until it
+   lands in a release, run a locally patched daemon; see below. Stock immurok 0.9.4 only accepts
    fingerprint requests from root/polkitd, and Omarchy's lock runs PAM as you.
 2. **Glue for Omarchy** (this repo): one PAM file and one tiny shim script.
 
@@ -17,10 +19,10 @@ screen still asks for a typed password. Making it work takes two parts:
 ## Install
 
 ```bash
-git clone <this repo> && cd immurok-omarchy-lock
+git clone https://github.com/billrafferty/immurok-omarchy-lock.git && cd immurok-omarchy-lock
 
 # 1. Patched daemon (until the fix ships in an immurok release)
-git clone -b feat/auth-from-session-lockers <patched app-linux-rs> ../app-linux-rs
+git clone -b feat/auth-from-session-lockers https://github.com/billrafferty/app-linux-rs.git ../app-linux-rs
 ./patched-daemon/install-patched-daemon.sh ../app-linux-rs
 
 # 2. Lock-screen glue
